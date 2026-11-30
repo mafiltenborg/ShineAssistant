@@ -1170,7 +1170,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:SMAJ8.5A"
+		(symbol "Diode:SMF8V5A"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1193,7 +1193,7 @@
 					)
 				)
 			)
-			(property "Value" "SMAJ8.5A"
+			(property "Value" "SMF8V5A"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1203,7 +1203,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SMA"
+			(property "Footprint" "Diode_SMD:D_SMF"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1214,7 +1214,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet"
+			(property "Datasheet" "https://www.vishay.com/doc?85881"
 				(at -1.27 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1225,7 +1225,7 @@
 					)
 				)
 			)
-			(property "Description" "400W unidirectional Transient Voltage Suppressor, 8.5Vr, SMA(DO-214AC)"
+			(property "Description" "200W unidirectional Transil Transient Voltage Suppressor, 8.5Vrwm, SMF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1236,7 +1236,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "unidirectional diode TVS voltage suppressor"
+			(property "ki_keywords" "diode TVS voltage suppressor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1247,7 +1247,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "D*SMA*"
+			(property "ki_fp_filters" "D*SMF*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1258,7 +1258,7 @@
 					)
 				)
 			)
-			(symbol "SMAJ8.5A_0_1"
+			(symbol "SMF8V5A_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy -1.27 1.27) (xy -1.27 -1.27)
@@ -1284,7 +1284,7 @@
 					)
 				)
 			)
-			(symbol "SMAJ8.5A_1_1"
+			(symbol "SMF8V5A_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -4915,7 +4915,7 @@
 				)
 			)
 		)
-		(property "Value" "SS14"
+		(property "Value" "SS14FL"
 			(at 63.754 103.124 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4925,7 +4925,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SMA"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 63.5 100.965 0)
 			(hide yes)
 			(show_name no)
@@ -5280,87 +5280,6 @@
 			(project "ShineAssistant"
 				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
 					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:SMAJ8.5A")
-		(at 69.85 118.11 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "63853401-279e-45ca-92ca-48717bd0157b")
-		(property "Reference" "D4"
-			(at 70.358 115.062 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SMAJ8.5A"
-			(at 67.31 114.046 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 64.77 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet"
-			(at 69.85 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "400W unidirectional Transient Voltage Suppressor, 8.5Vr, SMA(DO-214AC)"
-			(at 69.85 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "8411351b-8115-408c-93c6-4bd1ccd1bd83")
-		)
-		(pin "1"
-			(uuid "1c69c0c2-f2a2-48fa-bc83-aee2932e92b2")
-		)
-		(instances
-			(project "ShineAssistant"
-				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
-					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -6034,6 +5953,87 @@
 			(project "ShineAssistant"
 				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
 					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:SMF8V5A")
+		(at 69.85 118.11 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "87121aa0-924c-4111-852c-a0414a1dbfdb")
+		(property "Reference" "D6"
+			(at 66.802 115.57 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SMF8V5A"
+			(at 72.39 117.602 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMF"
+			(at 64.77 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/doc?85881"
+			(at 69.85 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "200W unidirectional Transil Transient Voltage Suppressor, 8.5Vrwm, SMF"
+			(at 69.85 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a7f02cff-ea98-45f2-96f7-717e49f9580e")
+		)
+		(pin "2"
+			(uuid "4c46cc69-003f-4b10-974b-f053e91fabf3")
+		)
+		(instances
+			(project "ShineAssistant"
+				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
+					(reference "D6")
 					(unit 1)
 				)
 			)
