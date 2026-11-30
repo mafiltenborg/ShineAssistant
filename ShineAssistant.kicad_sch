@@ -3186,6 +3186,16 @@
 		)
 		(uuid "6f5b87d0-d675-45f8-af26-b7bdc1e43421")
 	)
+	(text "Det, du leder efter, er den såkaldte \".590\" footprint\"-type. 0,590\" svarer til ca. 15 mm fra stikfladen til første pin-række.\n\n\"183-009-113R541\"\n\nhttps://www.norcomp.net/series/183-series\n\nhttps://www.digikey.dk/da/products/detail/norcomp-inc/183-009-113R541/1765961\n\n"
+		(exclude_from_sim no)
+		(at 101.346 164.338 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9a958ae2-6152-48da-a746-b2554d3d2cca")
+	)
 	(junction
 		(at 69.85 111.76)
 		(diameter 0)
@@ -7213,7 +7223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Dsub:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm"
+		(property "Footprint" "Connector_Dsub:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset14.56mm_Housed_MountingHolesOffset15.98mm"
 			(at 49.53 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -7224,7 +7234,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://content.norcomp.net/rohspdfs/Connectors/18Y/183/183-yyy-113Ryy1.pdf"
 			(at 49.53 97.79 0)
 			(hide yes)
 			(show_name no)
