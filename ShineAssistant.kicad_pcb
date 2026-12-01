@@ -93,7 +93,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -5564,6 +5563,15 @@
 		(uuid "1b165e34-5f75-42ee-a43b-0c59e6a1896e")
 	)
 	(via
+		(at 132.1 84.9)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "+5V")
+		(uuid "251f472e-f45f-4a21-aa92-5df37685b13b")
+	)
+	(via
 		(at 137.668 92.456)
 		(size 0.6)
 		(drill 0.3)
@@ -5609,6 +5617,15 @@
 		(uuid "5d082e53-d678-47fb-b152-2ccb397737e4")
 	)
 	(via
+		(at 137.7 84.9)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "+5V")
+		(uuid "703cb985-17e3-455c-9c98-59e349be8298")
+	)
+	(via
 		(at 137.668 93.98)
 		(size 0.6)
 		(drill 0.3)
@@ -5616,6 +5633,15 @@
 		(free yes)
 		(net "+5V")
 		(uuid "7effa7dd-eb96-4b0c-9002-1dfc002e8d45")
+	)
+	(via
+		(at 137.7 88.7)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "+5V")
+		(uuid "8a9a1a01-582d-4b94-8e3d-217ada57664b")
 	)
 	(via
 		(at 134.112 98.552)
@@ -5654,6 +5680,15 @@
 		(uuid "a7ad9406-a546-4065-a3fb-7f166d0871b9")
 	)
 	(via
+		(at 132.1 88.7)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "+5V")
+		(uuid "b04a1e59-1b89-48a2-87e5-4ee7e37e1b39")
+	)
+	(via
 		(at 135.636 98.552)
 		(size 0.6)
 		(drill 0.3)
@@ -5670,6 +5705,15 @@
 		(free yes)
 		(net "+5V")
 		(uuid "b56cc8a0-f68b-4fb4-a63f-0b4214f67e49")
+	)
+	(via
+		(at 137.7 80.4)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "+5V")
+		(uuid "ce1ff0a4-8ade-4afd-a3c2-743ae77eb387")
 	)
 	(via
 		(at 135.636 95.504)
@@ -5733,6 +5777,15 @@
 		(free yes)
 		(net "+5V")
 		(uuid "fdff2d19-4870-45a0-a81c-bab8933da025")
+	)
+	(via
+		(at 132.1 80.4)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "+5V")
+		(uuid "ff68166b-eb44-4940-a546-00fa29cc5f27")
 	)
 	(via
 		(at 134.112 97.028)
