@@ -74,6 +74,10 @@
         [
           "courtyards_overlap|143512000|104078000|7c04c083-ade0-4cfe-926b-c151a71f7259|f7d2daa4-7a8e-42d0-9c81-a11ddcb29dd1",
           ""
+        ],
+        [
+          "courtyards_overlap|151055000|94655000|1c333d16-f647-48e9-96cf-5ab7f011d214|79b470d3-1871-402c-b64a-702a99b53bbb",
+          ""
         ]
       ],
       "meta": {
@@ -589,25 +593,25 @@
           "group_by": true,
           "label": "Exclude from BOM",
           "name": "${EXCLUDE_FROM_BOM}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "Exclude from Board",
           "name": "${EXCLUDE_FROM_BOARD}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "Exclude from Simulation",
           "name": "${EXCLUDE_FROM_SIM}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "Exclude from Position Files",
           "name": "${EXCLUDE_FROM_POS_FILES}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
@@ -631,7 +635,7 @@
           "group_by": false,
           "label": "Description",
           "name": "Description",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -688,7 +692,7 @@
         "uuid": "985e8d48-5d31-4d82-9a05-927746b4e054"
       }
     ],
-    "used_designators": "#FLG1-2,#PWR1-22,C1-9,D1-6,J1-2,R1-3,U1-4",
+    "used_designators": "#FLG1-2,#PWR1-22,C1-9,D1-6,J1-2,R1-4,U1-4",
     "variants": []
   },
   "sheets": [

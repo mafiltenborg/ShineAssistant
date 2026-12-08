@@ -3956,7 +3956,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 55.88) (xy 138.43 55.88)
+			(xy 153.67 55.88) (xy 148.59 55.88)
 		)
 		(stroke
 			(width 0)
@@ -3993,6 +3993,16 @@
 			(type default)
 		)
 		(uuid "f7f7c36e-89f1-4f5d-bf1e-33aca0bd9953")
+	)
+	(wire
+		(pts
+			(xy 140.97 55.88) (xy 138.43 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb37592c-fed3-4829-80d4-68bf683cb77f")
 	)
 	(wire
 		(pts
@@ -4492,6 +4502,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 144.78 55.88 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0da5200f-1156-42c8-814f-86aaf350d104")
+		(property "Reference" "R4"
+			(at 144.78 49.53 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1K5"
+			(at 144.78 52.07 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 144.78 57.658 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 144.78 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "76508ffa-a8fc-4dde-9ced-3bb3b8b5a336")
+		)
+		(pin "2"
+			(uuid "3c6fc9a7-0fef-491d-b523-e27db48c6354")
+		)
+		(instances
+			(project "ShineAssistant"
+				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 217.17 69.85 90)
 		(unit 1)
@@ -4915,7 +5005,7 @@
 				)
 			)
 		)
-		(property "Value" "SS14FL"
+		(property "Value" "AEC-Q101"
 			(at 63.754 103.124 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4936,7 +5026,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf"
+		(property "Datasheet" "https://docs.rs-online.com/8276/0900766b80dbcddb.pdf"
 			(at 63.5 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -4947,7 +5037,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 1A Schottky Diode, SMA"
+		(property "Description" "40V 1A Schottky Diode, SOD-123F"
 			(at 63.5 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -7568,7 +7658,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "510R"
 			(at 219.71 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
