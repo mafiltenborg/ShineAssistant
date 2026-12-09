@@ -1,0 +1,188 @@
+\documentclass[a4paper,11pt,titlepage]{article}
+% Here we specify addon-packages. This area is called 'preamble'.
+%\usepackage{fontspec}
+%\setmainfont{Arial} % Sets the main font
+%\usepackage{arial} % Sets the main font to Helvetica
+\usepackage{fancyhdr}   % For custom headers/footers
+\usepackage{graphicx}   % For including images\usepackage{syntonly}
+\usepackage{graphicx} 	% for placing figures
+\usepackage{float} 		% For allowing graphics, and other objects, to float around the page
+\usepackage[a4paper, margin=1.3in]{geometry}
+\setlength{\headheight}{35pt}  % or more as needed
+%\syntaxonly % Uncomment to do syntaxcheck-only
+\usepackage{hyperref}
+\usepackage{listings}
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	breakatwhitespace=true,   % break only at spaces, not in the middle of words
+	postbreak=\mbox{$\hookrightarrow$\space}  % arrow at the start of each wrapped line
+}
+% define the title
+\author{Martin Filtenborg}
+\title{ShineAssistant installation and use}
+\begin{document}
+	
+	\begin{titlepage}
+		
+		%----------------------------------------------------------------------------------------
+		%	DATE SECTION
+		%----------------------------------------------------------------------------------------
+		{\large \today }
+		\vspace{2cm}
+		
+		%----------------------------------------------------------------------------------------
+		%	LOGO SECTION
+		%----------------------------------------------------------------------------------------
+		\centering
+		% Title
+		{\Huge\bfseries ShineAssistant\par}
+		\vspace{1.5cm}
+		% Subtitle
+		{\Large\itshape Installation and use\par}
+		\vspace{1cm}
+		% A nice picture
+		\begin{figure}[H]
+			\centering
+			\makebox[\textwidth]{\includegraphics[width=0.8\textwidth]{Pictures/Frontpage}}
+		\end{figure}
+		
+	\end{titlepage}
+
+	\pagestyle{fancy}
+	\fancyhf{}  % clear all header and footer fields	
+	
+	\fancyhead[L]{\includegraphics[height=0.5cm]{Pictures/DoubleChevrons}}
+	\fancyhead[C]{Instructions}
+	\tableofcontents
+	
+	%\newpage % Here we go with the brødtekst
+	\setcounter{page}{1} % Set the page counter to 3	
+	\fancyhead[R]{\thepage}
+	\section{Introduction}
+	You have installed a nice solar inverter from the chinese manufacturer Growatt; a 1000-s or one of its siblings in the 750-3000 Watt range. Now, you'd like to know more about when and how much energy it produces - and likely a few other things you find of value to your use of Solar power.\\
+	However, you either
+	\begin{itemize}
+	\item can't locate the add-on parts (\emph{ShineWifi-S} for integration with Growatts' cloud solution or \emph{ShineVision} for a simple local display with no external data availability)
+	\item won't let the data extracted from your installation onto the internet. Afterall, \emph{cloud} is just another man's computer.
+	\item or need the data to go elsewhere. Your own datavisualization-gizmo, energy management system (EMS) or something entirely different.
+	\end{itemize}
+	The ShineAssistant (abbr. SA) dongle facilitates your data access of choice. It offers the following access-methods:
+	\begin{itemize}
+	\item A simple web-browser-based UI
+	\item Web-based interfaces aimed at external devices communicating in two popular protocols
+	\item A facility known as "MQTT client" that publishes data to an MQTT server.
+	\end{itemize}
+	
+	\section{Hardware installation}
+	On your Growatt inverter, inspect the bottom side of the device and locate a coverplate next to the text "RS-232". It's fastened by two PH1-crosshead-screws (M4 thread).
+	\begin{itemize}
+	\item Taking care to not disturb the existing cabling, unscrew the two screws and remove the coverplate.
+	\item Look into the exposed cavity and observe a standard SUB-D 9-pin connector. This is the RS232 interface ShineAssistant goes onto.
+	\item Grab your SA and plug it into the exposed connector, indicators facing outwards. Fasten it using the two screws conveniently located so they go into the threads left by the coverplate screws.
+	\end{itemize}
+	Done.
+	\section{Setup}
+	\subsection{Connect to ShineAssistant}
+	\begin{itemize}
+		\item Grab your phone, tablet or any other browser-equipped device capable of connecting to a WiFi-hotspot.
+		\item Open your device's WiFi-settings and search for networks available.
+		\item You should see a network named GrowattConfig. Connect to it (user/pw: ???)
+		\item Open a browser and find the setup/UI on \emph{http://192.168.4.1}
+		\begin{figure}[H]
+			\centering
+			\makebox[\textwidth]{\includegraphics[width=0.6\textwidth]{Pictures/1_PryOpen.jpg}}
+		\end{figure}
+	\end{itemize}
+	Now it's time to set up ShineAssistant to your preferences. 
+	\subsection{Connect SA to WiFi}
+	Click the "WiFi setup" button on the S
+	
+	\subsection{Services}
+	
+	\subsubsection{MQTT client}
+	Get hold of the following info on your MQTT broker:
+	Address
+	Username
+	Password
+	
+	
+	\subsubsection{http JSON}
+	\subsubsection{ScaryMonsters scrape endpoint}
+	\subsubsection{Firmware update}
+	\begin{itemize}
+
+		\item Looking into the switch body, you now see the contacts at the bottom and the two centre metal plates the bulb unit was wedged onto. These plates (red marking) carry supply voltage for the light. 
+		\begin{figure}[H]
+			\centering
+			\makebox[\textwidth]{\includegraphics[width=0.6\textwidth]{Pictures/5_ThePlates.jpg}}
+		\end{figure}
+		
+	\end{itemize}
+	Done.  Your next job is to mount the ButtonLight onto these plates \emph{wedge-style}.
+	\subsection{Assembly}
+
+	\begin{itemize}		
+		\item If the ButtonLight turns on, procede to refit the switch lid by gently pushing it onto the pivots - it's a snap-fit.
+		\begin{figure}[H]
+			\centering
+			\makebox[\textwidth]{\includegraphics[width=0.6\textwidth]{Pictures/10_LidOn.jpg}}
+		\end{figure}		
+		\item If the ButtonLight fails to light up, try wiggling it a bit. Examine the plates for dirt. Replace the switch with a known functional one to see if power is at all available. Troubleshooting is as with any other bulb; it needs power and connection to work. You can't put the ButtonLight in 'backwards' as it's designed to work in both positions. This includes up/down, but I assume you won't put it in facing down\ldots
+	\end{itemize}
+	Done.\\	
+	Next switch\ldots
+\section{Operation}
+SA does not require much of your attention as it operates. However, there are three indicators you should be aware of. They will tell you at a glance if all is well or something's not right.
+\subsection{Indicators}
+\subsubsection{Green LED}
+Heartbeat
+\subsubsection{Red LED}
+Bad!
+\subsubsection{Orange LED}
+Configuration is active
+	\newpage
+\section{Congratulations and final notes}
+You're now ready to start configuring your higher-level data consuming system. Have fun!
+
+\section{Product specifications}
+	\begin{itemize}
+		\item Use: Data extractor dongle specifically made for Growatt 1-3000-s solar inverters.
+		\item Data availability: WiFi; Web-UI, MQTT, http JSON and Fnutrifnyx Scrape endpoint.
+		\item Power: Directly from inverter. No external supply. 0.5W consumption.
+		\item Safety: All-plastic when installed - 
+	\end{itemize}
+	\vspace{1cm}
+	Manufacturer: PowerStation Electronics\\
+	Contact: Martin Filtenborg, email \emph{mafiltenborg@gmail.com} (QR-code on ShineAssistant)
+
+\section{The nerdy stuff}
+This part of the manual contains information not strictly needed, but nice to know if you're a little more technically inclined than the average user.\\
+\subsection{Reset procedure}
+It happens; you lose contact to the device, forget a setting - so many ways exist to bugger things up\ldots
+So, to get back to 'start', do this:\\
+ Locate the little hole on the SA's underside. Grab a paperclip and poke it cautiously through the hole to push the tactile switch right inside like this:\\
+ Press the button, then press it again within 2-10 seconds. The SA then starts its configuration access point: 
+\begin{lstlisting}[language=bash]
+SSID: GrowattConfig
+Password: growsolar
+\end{lstlisting}
+Open \url{http://192.168.4.1} and set up Wi-Fi, MQTT and so on again.
+\subsection{Manual reflash}
+If all else fails, a manual reflash may come in handy. Here's how to do it:
+\begin{itemize}		
+\item Open the SA - unscrew stuff and extract the PCB from the casing.
+\item Locate the USB connector on the radio module.
+\item Connect a suitable datacable and route it to your PC.
+\item Observe which serialport number appears.
+\item Open a CLI
+\item Install Python 3 (\url{https://www.python.org/})
+\item Install \emph{esptool} (\texttt{pip install esptool})
+\item Run this command, using your recently found serialport number:
+\begin{lstlisting}[language=bash]
+esptool --chip esp8266 --port COM<yournumber> --baud 460800 write-flash 0x0 firmware.bin
+\end{lstlisting}
+\item Bob's your uncle :)
+\end{itemize}
+
+\end{document}
