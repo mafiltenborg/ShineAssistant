@@ -1,3 +1,4 @@
+% !TeX spellcheck = en_US
 \documentclass[a4paper,11pt,titlepage]{article}
 % Here we specify addon-packages. This area is called 'preamble'.
 %\usepackage{fontspec}
@@ -87,51 +88,55 @@
 	\begin{itemize}
 		\item Grab your phone, tablet or any other browser-equipped device capable of connecting to a WiFi-hotspot.
 		\item Open your device's WiFi-settings and search for networks available.
-		\item You should see a network named GrowattConfig. Connect to it (user/pw: ???)
-		\item Open a browser and find the setup/UI on \emph{http://192.168.4.1}
+		\item You should see a network named "GrowattConfig". Connect to it (If asked, user/pw: )
+		\item Open a browser and find the UI on \url{http://192.168.4.1}.
+		In case you're getting asked for a user/password,thse are the informations you should enter: 
+		\begin{lstlisting}[language=bash]
+			SSID: GrowattConfig
+			Password: growsolar
+		\end{lstlisting}
+		
+		Once in, you see this:
 		\begin{figure}[H]
 			\centering
-			\makebox[\textwidth]{\includegraphics[width=0.6\textwidth]{Pictures/1_PryOpen.jpg}}
+			\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WelcomePage.jpg}}
 		\end{figure}
 	\end{itemize}
+	
 	Now it's time to set up ShineAssistant to your preferences. 
 	\subsection{Connect SA to WiFi}
-	Click the "WiFi setup" button on the S
-	
+	Click the "Configure WiFi" button on the SA's homepage. This leads you to this page, where you select the relevant access point as well as password:
+	\begin{figure}[H]
+		\centering
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WiFi_login.jpg}}
+	\end{figure}
+	Select the relevant WiFi access point, type in the password, click "Save".
 	\subsection{Services}
-	
 	\subsubsection{MQTT client}
 	Get hold of the following info on your MQTT broker:
-	Address
-	Username
-	Password
-	
-	
+	\begin{itemize}
+		\item Address:
+		\item Username:
+		\item Password:
+	\end{itemize}
+	Click "Setup" on the main page and you will be presented with this page:
+	\begin{figure}[H]
+		\centering
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/ConfigScreen.jpg}}
+	\end{figure}
+	Fill in the info and click "Save" at the bottom of the page.
+	Once returned to the main page, click 'Restart'.
+	To check if your entry works, you go to the SA's UI on your regular WiFi network.
+	Go to \url{http://<your-ip>/debug} to see the messages emitted by SA regarding link-up to MQTT. Successful link-up looks like this:
+	\begin{figure}[H]
+		\centering
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/MQTTconnect} }
+	\end{figure}
 	\subsubsection{http JSON}
 	\subsubsection{ScaryMonsters scrape endpoint}
 	\subsubsection{Firmware update}
-	\begin{itemize}
-
-		\item Looking into the switch body, you now see the contacts at the bottom and the two centre metal plates the bulb unit was wedged onto. These plates (red marking) carry supply voltage for the light. 
-		\begin{figure}[H]
-			\centering
-			\makebox[\textwidth]{\includegraphics[width=0.6\textwidth]{Pictures/5_ThePlates.jpg}}
-		\end{figure}
-		
-	\end{itemize}
-	Done.  Your next job is to mount the ButtonLight onto these plates \emph{wedge-style}.
 	\subsection{Assembly}
 
-	\begin{itemize}		
-		\item If the ButtonLight turns on, procede to refit the switch lid by gently pushing it onto the pivots - it's a snap-fit.
-		\begin{figure}[H]
-			\centering
-			\makebox[\textwidth]{\includegraphics[width=0.6\textwidth]{Pictures/10_LidOn.jpg}}
-		\end{figure}		
-		\item If the ButtonLight fails to light up, try wiggling it a bit. Examine the plates for dirt. Replace the switch with a known functional one to see if power is at all available. Troubleshooting is as with any other bulb; it needs power and connection to work. You can't put the ButtonLight in 'backwards' as it's designed to work in both positions. This includes up/down, but I assume you won't put it in facing down\ldots
-	\end{itemize}
-	Done.\\	
-	Next switch\ldots
 \section{Operation}
 SA does not require much of your attention as it operates. However, there are three indicators you should be aware of. They will tell you at a glance if all is well or something's not right.
 \subsection{Indicators}
@@ -162,12 +167,8 @@ This part of the manual contains information not strictly needed, but nice to kn
 It happens; you lose contact to the device, forget a setting - so many ways exist to bugger things up\ldots
 So, to get back to 'start', do this:\\
  Locate the little hole on the SA's underside. Grab a paperclip and poke it cautiously through the hole to push the tactile switch right inside like this:\\
- Press the button, then press it again within 2-10 seconds. The SA then starts its configuration access point: 
-\begin{lstlisting}[language=bash]
-SSID: GrowattConfig
-Password: growsolar
-\end{lstlisting}
-Open \url{http://192.168.4.1} and set up Wi-Fi, MQTT and so on again.
+ Press the button, then press it again within 2-10 seconds. The SA then starts its configuration access point "GrowattConfig". This lets you re-do the procedure described above in section "Setup". 
+ Open \url{http://192.168.4.1} and set up Wi-Fi, MQTT and so on again.
 \subsection{Manual reflash}
 If all else fails, a manual reflash may come in handy. Here's how to do it:
 \begin{itemize}		
