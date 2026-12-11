@@ -60,6 +60,7 @@
 	%\newpage % Here we go with the brødtekst
 	\setcounter{page}{1} % Set the page counter to 3	
 	\fancyhead[R]{\thepage}
+	\pagebreak
 	\section{Introduction}
 	You have installed a nice solar inverter from the chinese manufacturer Growatt; a 1000-s or one of its siblings in the 750-3000 Watt range. Now, you'd like to know more about when and how much energy it produces - and likely a few other things you find of value to your use of Solar power.\\
 	However, you either
@@ -85,32 +86,34 @@
 	Done.
 	\section{Setup}
 	\subsection{Connect to ShineAssistant}
+	Prerequisite: The inverter is awake, producing energy. The SA is installed and there's light in the orange indicator on the front of it.
 	\begin{itemize}
 		\item Grab your phone, tablet or any other browser-equipped device capable of connecting to a WiFi-hotspot.
 		\item Open your device's WiFi-settings and search for networks available.
 		\item You should see a network named "GrowattConfig". Connect to it (If asked, user/pw: )
 		\item Open a browser and find the UI on \url{http://192.168.4.1}.
-		In case you're getting asked for a user/password,thse are the informations you should enter: 
+		In case you're getting asked for a user/password,these are the informations you should enter: 
 		\begin{lstlisting}[language=bash]
 			SSID: GrowattConfig
 			Password: growsolar
 		\end{lstlisting}
 		
-		Once in, you see this:
+		Once in, you see something akin to this:
 		\begin{figure}[H]
 			\centering
 			\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WelcomePage.jpg}}
 		\end{figure}
 	\end{itemize}
 	
-	Now it's time to set up ShineAssistant to your preferences. 
+	From this, the \emph{main page}, you set up ShineAssistant to your preferences. 
 	\subsection{Connect SA to WiFi}
 	Click the "Configure WiFi" button on the SA's homepage. This leads you to this page, where you select the relevant access point as well as password:
 	\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WiFi_login.jpg}}
 	\end{figure}
-	Select the relevant WiFi access point, type in the password, click "Save".
+	Select the relevant WiFi access point, type in the password, click "Save". Now, the device tries to join your network of choice. If successful, the orange LED will turn off and the red & Green LEDs will light up, the green one blinking.\\
+	To continue setup you now have to join the network you directed SA onto and FIND it there. This may be a tricky task to execute. Again, you poin
 	\subsection{Services}
 	\subsubsection{MQTT client}
 	Get hold of the following info on your MQTT broker:
