@@ -10,7 +10,6 @@
 \usepackage{float} 		% For allowing graphics, and other objects, to float around the page
 \usepackage[a4paper, margin=1.3in]{geometry}
 \setlength{\headheight}{35pt}  % or more as needed
-%\syntaxonly % Uncomment to do syntaxcheck-only
 \usepackage{hyperref}
 \usepackage{listings}
 \lstset{
@@ -19,6 +18,7 @@
 	breakatwhitespace=true,   % break only at spaces, not in the middle of words
 	postbreak=\mbox{$\hookrightarrow$\space}  % arrow at the start of each wrapped line
 }
+%\syntaxonly % Uncomment to do syntaxcheck-only
 % define the title
 \author{Martin Filtenborg}
 \title{ShineAssistant installation and use}
@@ -85,8 +85,16 @@
 	\end{itemize}
 	Done.
 	\section{Setup}
-	\subsection{Connect to ShineAssistant}
-	Prerequisite: The inverter is awake, producing energy. The SA is installed and there's light in the orange indicator on the front of it.
+	\subsection{Preparation}
+	Start by acquiring these items, states and informations:
+	\begin{itemize}
+		\item Access to your WiFi router's UI + ability to modify settings
+		\item The inverter is awake, producing energy. 
+		\item The SA is installed and there's light in the orange indicator on the front of it.
+		\item An active MQTT broker on your network - and you know how to connect to it...
+	\end{itemize}
+	Next, gain access to your routers' UI. On here, you allocate a specific IP number for the SA to have later on in the process. The way this is done depends on your router's design, but good terms to go looking for are "Static leases", "DHCP" or "Network Clients". In the following examples we will use 192.168.1.111, but feel free to pick whatever works for you.
+	\subsection{Connect to ShineAssistant} 
 	\begin{itemize}
 		\item Grab your phone, tablet or any other browser-equipped device capable of connecting to a WiFi-hotspot.
 		\item Open your device's WiFi-settings and search for networks available.
@@ -107,13 +115,20 @@
 	
 	From this, the \emph{main page}, you set up ShineAssistant to your preferences. 
 	\subsection{Connect SA to WiFi}
-	Click the "Configure WiFi" button on the SA's homepage. This leads you to this page, where you select the relevant access point as well as password:
+	Click the "Setup" button on the SA's homepage. this leads you to this page:
+		\begin{figure}[H]
+		\centering
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/IP_setup}}
+	\end{figure}	
+	In the section "Static IP", enter the IP number you picked for SA during preparation (eg. 192.168.1.111). Also type in the netmask, gateway and DNS addresses. Click save and go back to the main page.\\
+	Click the "Configure WiFi" button on the SA's main page. This leads you to this page, where you select the relevant access point as well as password:
 	\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WiFi_login.jpg}}
-	\end{figure}
-	Select the relevant WiFi access point, type in the password, click "Save". Now, the device tries to join your network of choice. If successful, the orange LED will turn off and the red & Green LEDs will light up, the green one blinking.\\
-	To continue setup you now have to join the network you directed SA onto and FIND it there. This may be a tricky task to execute. Again, you poin
+	\end{figure}	
+	Select your WiFi access point and type in the password. Click "Save".\\
+	Now, SA tries to join your network of choice. If successful, the orange LED will turn off and the red and Green LEDs will light up, the green one blinking.\\
+	To continue setup you now have to \emph{join} the network you directed SA onto and \emph{reconnect} to it there at the address you picked (eg. \url{http://192.168.1.111}) during preparation.
 	\subsection{Services}
 	\subsubsection{MQTT client}
 	Get hold of the following info on your MQTT broker:
@@ -122,19 +137,19 @@
 		\item Username:
 		\item Password:
 	\end{itemize}
-	Click "Setup" on the main page and you will be presented with this page:
+	Open a browser and connect to SA on its address (eg. \url{http://192.168.1.111}). Click "Setup" on the main page and you will once again be presented with this page:
 	\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/ConfigScreen.jpg}}
 	\end{figure}
-	Fill in the info and click "Save" at the bottom of the page.
+	Fill in the MQTT info and click "Save" at the bottom of the page.
 	Once returned to the main page, click 'Restart'.
-	To check if your entry works, you go to the SA's UI on your regular WiFi network.
-	Go to \url{http://<your-ip>/debug} to see the messages emitted by SA regarding link-up to MQTT. Successful link-up looks like this:
+	To check if your entry works, you reopen the SA's debug-UI using your browser by going to \url{http://<your-ip>/debug} to see the messages emitted by SA regarding link-up to MQTT. Successful link-up looks like this:
 	\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/MQTTconnect} }
 	\end{figure}
+	Once you have this in order, the MQTT broker can publish all your runtime data for other entities (eg. Home Assistant) to use.
 	\subsubsection{http JSON}
 	\subsubsection{ScaryMonsters scrape endpoint}
 	\subsubsection{Firmware update}
@@ -155,16 +170,15 @@ On: Configuration is active. Goto WiFi network "GrowattConfig" @ \url{http://192
 \section{Congratulations and final notes}
 You're now ready to start configuring your higher-level data consuming system. Have fun!
 
-\section{Product specifications}
+\section{Product specification}
 	\begin{itemize}
 		\item Use: Data extractor dongle specifically made for Growatt 1-3000-s solar inverters.
 		\item Data availability: WiFi; Web-UI, MQTT, http JSON and Fnutrifnyx Scrape endpoint.
 		\item Power: Directly from inverter. No external supply. 0.5W consumption.
-		\item Safety: All-plastic when installed - 
+		\item Safety: All-plastic when installed - no sharp edges.
+		\item Manufacturer: PowerStation Electronics
+		\item Contact: Martin Filtenborg at \href{mailto:mafiltenborg@gmail.com}{mafiltenborg@gmail.com}
 	\end{itemize}
-	\vspace{1cm}
-	Manufacturer: PowerStation Electronics\\
-	Contact: Martin Filtenborg, email \emph{mafiltenborg@gmail.com} (QR-code on ShineAssistant)
 
 \section{The nerdy stuff}
 This part of the manual contains information not strictly needed, but nice to know if you're a little more technically inclined than the average user.\\
