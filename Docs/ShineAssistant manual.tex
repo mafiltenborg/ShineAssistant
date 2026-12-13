@@ -72,9 +72,10 @@
 	The ShineAssistant (abbr. SA) dongle facilitates your data access of choice. It offers the following access-methods:
 	\begin{itemize}
 	\item A simple web-browser-based UI
-	\item Web-based interfaces aimed at external devices communicating in two popular protocols
-	\item A facility known as "MQTT client" that publishes data to an MQTT server.
+	\item Web-based interfaces aimed at external devices communicating in two popular protocols.
+	\item A facility known as "MQTT client" that publishes data to an MQTT broker.
 	\end{itemize}
+	Now, before you explore the ShineAssistant's facilities, you are required to read and understand the final "Disclaimer" section in this document. Do it now! Particularly americans will save a lot of time and effort this way.
 	
 	\section{Hardware installation}
 	On your Growatt inverter, inspect the bottom side of the device and locate a coverplate next to the text "RS-232". It's fastened by two PH1-crosshead-screws (M4 thread).
@@ -138,7 +139,6 @@
 	Now, SA tries to join your network of choice. If successful, the orange LED will turn off and the green LED will start blinking.\\
 	\subsection{Services}
 	\subsubsection{MQTT client}
-	If not already done, get hold of the following info on your MQTT broker:
 	Open a browser and connect to SA on its address (eg. \url{http://192.168.1.111}). Click "Setup" on the main page and you will once again be presented with this page:
 	\begin{figure}[H]
 		\centering
@@ -153,7 +153,7 @@
 	\end{figure}
 	Once you have this in order, the MQTT broker now gets your solar inverters' data and will publish it all for other entities (eg. Home Assistant) to use.
 	\subsubsection{http JSON}
-	\subsubsection{ScaryMonsters scrape endpoint}
+	\subsubsection{Prometheus Scrape Endpoint}
 	\subsubsection{Firmware update}
 \section{Operation}
 SA does not require much of your attention as it operates. However, there are three indicators you should be aware of. They will tell you at a glance if all is well or something's not right.
@@ -199,7 +199,7 @@ The sky is the limit; go experiment...
 	\begin{itemize}
 		\item Use: Data extractor dongle specifically made for Growatt 1-3000-s solar inverters.
 		\item Connectivity: 802.12 b/g/n Wifi @ 2.4Ghz
-		\item Data availability: Web-UI, MQTT, http JSON and Fnutrifnyx Scrape endpoint.
+		\item Data availability: Web-UI, MQTT, http JSON and Prometheus Scrape Endpoint.
 		\item Power: Directly from inverter. No external supply. 0.5W consumption.
 		\item Safety: All-plastic when installed - no sharp edges.
 	\end{itemize}
@@ -227,8 +227,13 @@ esptool --chip esp8266 --port COM<yournumber> --baud 460800 write-flash 0x0 firm
 \end{lstlisting}
 \item Bob's your uncle :)
 \end{itemize}
-
+\section{Who made this thing?}
 Manufacturer: PowerStation Electronics\\
-Contact: Martin Filtenborg at \href{mailto:mafiltenborg@gmail.com}{mafiltenborg@gmail.com}
-
+Contact: Martin Filtenborg at \href{mailto:mafiltenborg@gmail.com}{mafiltenborg@gmail.com}\\
+\section{Disclaimer}
+Since this is an entirely DIY thing, you are on your own when it comes to legal issues. All I'm offering is the recipy and whatever files needed to implement a device that works in my own home.
+I, the creator of ShineAssistant, shall under no circumstances accept any responsibility for your experience with this 'product'. The world is littered with retards, and your failure to be a grown-up does not relieve you from being responsible for your own actions - even if directed by my instructions/materials.\\
+The above text is written with a bitter sentiment, caused specifically by american know-nothings trying to cash in on their selfmade misfortune. So, since americans don't acknowledge the legal term "bonus pater" and the obligations that come with it, I'll go so far as to disallow \emph{any} american citizen using this 'product' for any purpose whatsoever. If you, being an american, choose to do so despite being disallowed, YOU will hereby accept full responsibility for any and all damages to yourself, your family/friends, pets, belongings, dwelling, reputation and anything else you relate to or do not relate to AND those you may eventually forward your fabrication to, caused by using this 'product'.\\
+And no. It's not copyrighted. It's GPL v3!\\
+So much fun, legalese is...
 \end{document}
