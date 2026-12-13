@@ -88,18 +88,18 @@
 	\subsection{Preparation}
 	Start by acquiring these items, states and informations:
 	\begin{itemize}
-		\item Access to your WiFi router's UI + ability to modify settings
-		\item The inverter is awake, producing energy. 
-		\item The SA is installed and there's light in the orange indicator on the front of it.
+		\item The inverter is awake, producing energy. If not, your SA will be off and no setup is possible.
+		\item The SA is installed and there's light in the orange indicator on the front of it. The orange light means your SA is in \emph{configuration mode}. No orange light? See "Reset procedure" below for instructions.
+		\item Access to your WiFi router's UI + ability to modify settings.
 		\item An active MQTT broker on your network - and you know how to connect to it...
 	\end{itemize}
-	Next, gain access to your routers' UI. On here, you allocate a specific IP number for the SA to have later on in the process. The way this is done depends on your router's design, but good terms to go looking for are "Static leases", "DHCP" or "Network Clients". In the following examples we will use 192.168.1.111, but feel free to pick whatever works for you.
+	Next, gain access to your routers' UI. On here, you \emph{allocate a specific IP address} for the SA to have later on in the process. The way this is done depends on your router's design, but good terms to go looking for are "Static leases", "DHCP" or "Network Clients". In the following examples we will use 192.168.1.111, but feel free to pick whatever works for you.
 	\subsection{Connect to ShineAssistant} 
 	\begin{itemize}
 		\item Grab your phone, tablet or any other browser-equipped device capable of connecting to a WiFi-hotspot.
 		\item Open your device's WiFi-settings and search for networks available.
 		\item You should see a network named "GrowattConfig". Connect to it (If asked, user/pw: )
-		\item Open a browser and find the UI on \url{http://192.168.4.1}.
+		\item You should b atomatically forwardd to a browserwindow and the SA's UI on \url{http://192.168.4.1}.
 		In case you're getting asked for a user/password,these are the informations you should enter: 
 		\begin{lstlisting}[language=bash]
 			SSID: GrowattConfig
@@ -114,33 +114,35 @@
 	\end{itemize}
 	
 	From this, the \emph{main page}, you set up ShineAssistant to your preferences. 
-	\subsection{Connect SA to WiFi}
+	\subsection{Setup connection details}
 	Click the "Setup" button on the SA's homepage. this leads you to this page:
 		\begin{figure}[H]
 		\centering
-		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/IP_setup}}
-	\end{figure}	
-	In the section "Static IP", enter the IP number you picked for SA during preparation (eg. 192.168.1.111). Also type in the netmask, gateway and DNS addresses. Click save and go back to the main page.\\
-	Click the "Configure WiFi" button on the SA's main page. This leads you to this page, where you select the relevant access point as well as password:
-	\begin{figure}[H]
-		\centering
-		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WiFi_login.jpg}}
-	\end{figure}	
-	Select your WiFi access point and type in the password. Click "Save".\\
-	Now, SA tries to join your network of choice. If successful, the orange LED will turn off and the red and Green LEDs will light up, the green one blinking.\\
-	To continue setup you now have to \emph{join} the network you directed SA onto and \emph{reconnect} to it there at the address you picked (eg. \url{http://192.168.1.111}) during preparation.
-	\subsection{Services}
-	\subsubsection{MQTT client}
-	Get hold of the following info on your MQTT broker:
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/SAconfig_IP_mqttSetup.jpg}}
+	\end{figure}
+	In the section "MQTT settings", enter the relevant information to connect to the MQTT broker.\\	
 	\begin{itemize}
 		\item Address:
 		\item Username:
 		\item Password:
 	\end{itemize}
+	
+	In the section "Static IP", enter the IP number you picked for SA during preparation (eg. 192.168.1.111). Also type in the netmask, gateway and DNS addresses. Click save and go back to the main page.\\
+	Finally, click the "Configure WiFi" button on the SA's main page. This leads you to this page, where you select the relevant access point as well as password:
+	\begin{figure}[H]
+		\centering
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WiFi_login.jpg}}
+	\end{figure}	
+	Select your WiFi access point and type in the password. Click "Save".\\
+	Once returned to the main page, click 'Restart'.
+	Now, SA tries to join your network of choice. If successful, the orange LED will turn off and the green LED will start blinking.\\
+	\subsection{Services}
+	\subsubsection{MQTT client}
+	If not already done, get hold of the following info on your MQTT broker:
 	Open a browser and connect to SA on its address (eg. \url{http://192.168.1.111}). Click "Setup" on the main page and you will once again be presented with this page:
 	\begin{figure}[H]
 		\centering
-		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/ConfigScreen.jpg}}
+		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/SAconfig_IP_mqttSetup.jpg}}
 	\end{figure}
 	Fill in the MQTT info and click "Save" at the bottom of the page.
 	Once returned to the main page, click 'Restart'.
@@ -149,37 +151,58 @@
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/MQTTconnect} }
 	\end{figure}
-	Once you have this in order, the MQTT broker can publish all your runtime data for other entities (eg. Home Assistant) to use.
+	Once you have this in order, the MQTT broker now gets your solar inverters' data and will publish it all for other entities (eg. Home Assistant) to use.
 	\subsubsection{http JSON}
 	\subsubsection{ScaryMonsters scrape endpoint}
 	\subsubsection{Firmware update}
-	\subsection{Assembly}
-
 \section{Operation}
 SA does not require much of your attention as it operates. However, there are three indicators you should be aware of. They will tell you at a glance if all is well or something's not right.
 \subsection{Indicators}
 \subsubsection{Green LED}
-Heartbeat\\
-1 Hz blink: Online
+\begin{itemize}
+	\item Off: No power OR in config-mode.
+	\item Blinking 1 Hz: Online.
+\end{itemize}
 \subsubsection{Red LED}
-Bad!
+\begin{itemize}
+	\item Off: Connected to inverter, collecting data.
+	\item On: Not connected to inverter.
+\end{itemize}
 \subsubsection{Orange LED}
-On: Configuration is active. Goto WiFi network "GrowattConfig" @ \url{http://192.168.4.1} to configure your SA.
-
+\begin{itemize}
+	\item Off: Connected to your network in 'run-mode'.
+	\item On: Config-mode! The SA runs a WiFi network "GrowattConfig" with a webserver @\url{http://192.168.4.1} to let you configure your SA.
+\end{itemize}
 \newpage
 \section{Congratulations and final notes}
-You're now ready to start configuring your higher-level data consuming system. Have fun!
+You're now ready to start configuring your higher-level data consuming system. Examples shown below for your inspiration. This list is by no means exhaustive; there are a million ways you can exploit your SA.
+\subsection{Home Assistant}
+HA accepts input data through its MQTT integration. Start by setting up the HA MQTT broker, create a user for SA, connect SA as a source and finally add its 'sensors' to your panels as you see fit. HA also sports a built-in "Energy"-section that can easily/automagically(?) be made to include your solar energy contributions. Graphs, curves, cumulative and instant-data; it's all there... \\Examples from my own HA:
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/HA_dataview_SAconnected.jpg} }
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/HA_PC_customview_graph.png} }
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth]{\includegraphics[width=0.8\textwidth]{Pictures/HA_Energy-view} }
+\end{figure}
 
+The sky is the limit; go experiment...
+\subsection{Google Home}
+\subsection{Node Red}
+\newpage
 \section{Product specification}
 	\begin{itemize}
 		\item Use: Data extractor dongle specifically made for Growatt 1-3000-s solar inverters.
-		\item Data availability: WiFi; Web-UI, MQTT, http JSON and Fnutrifnyx Scrape endpoint.
+		\item Connectivity: 802.12 b/g/n Wifi @ 2.4Ghz
+		\item Data availability: Web-UI, MQTT, http JSON and Fnutrifnyx Scrape endpoint.
 		\item Power: Directly from inverter. No external supply. 0.5W consumption.
 		\item Safety: All-plastic when installed - no sharp edges.
-		\item Manufacturer: PowerStation Electronics
-		\item Contact: Martin Filtenborg at \href{mailto:mafiltenborg@gmail.com}{mafiltenborg@gmail.com}
 	\end{itemize}
-
 \section{The nerdy stuff}
 This part of the manual contains information not strictly needed, but nice to know if you're a little more technically inclined than the average user.\\
 \subsection{Reset procedure}
@@ -204,5 +227,8 @@ esptool --chip esp8266 --port COM<yournumber> --baud 460800 write-flash 0x0 firm
 \end{lstlisting}
 \item Bob's your uncle :)
 \end{itemize}
+
+Manufacturer: PowerStation Electronics\\
+Contact: Martin Filtenborg at \href{mailto:mafiltenborg@gmail.com}{mafiltenborg@gmail.com}
 
 \end{document}

@@ -11,10 +11,10 @@ Owners of Growatt 1-3000-s solar inverters who want to integrate to Home Assista
 ## Function
 This device extracts loads of runtime data from the growatt inverters' modbus-interface and makes it available in several ways; I'll be focusing on the MQTT-approach, but there's also a simple UI, http JSON and a 'Prometheus Scrape Endpoint' to work with as well as some debug data.
 * <http://your-ip> is the UI; Runtime data, setup incl. MQTT and firmware update are here.
-* <http://your-ip/status> holds JSON formatted data.
+* <http://your-ip/uiStatus> holds JSON formatted data in a nice visual presentation.
+* \http://your-ip/status> holds raw JSON data
 * <http://your-ip/metrics> holds the Prometheus formatted data.
 * <http://your-ip/debug> offers connection/state debug info to help you get things going.
-
 
 ## What you get
 Insight into the life of your solar energy solution. What, how much, when and possibly also a little bit of the 'why'. 
@@ -28,7 +28,7 @@ Have a look at <https://github.com/mafiltenborg/openinvertergatewaySA> where the
 ### Print the case
 I use OpenSCAD. Luckily, it's free for all, so get cracking and produce .stl-files for your own slicer. You'll likely have to tweak things a bit, as all printers are a little unique.
 ### And finally
-Setup your data extraction scheme as you see fit.
+Asssemble, setup device and finally apply your data extraction scheme as you see fit.
 
 No, I won't sell you a ready made device. I also won't come around and install it. This is DIY, and for obvious reasons DIY-as-a-Service (DIYaaS) does not exist.
 
