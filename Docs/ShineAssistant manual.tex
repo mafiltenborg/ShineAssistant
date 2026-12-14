@@ -92,15 +92,16 @@
 		\item The inverter is awake, producing energy. If not, your SA will be off and no setup is possible.
 		\item The SA is installed and there's light in the orange indicator on the front of it. The orange light means your SA is in \emph{configuration mode}. No orange light? See "Reset procedure" below for instructions.
 		\item Access to your WiFi router's UI + ability to modify settings.
-		\item An active MQTT broker on your network - and you know how to connect to it...
+		\item There's an active MQTT broker on your network - and you know how to connect to it...
 	\end{itemize}
 	Next, gain access to your routers' UI. On here, you \emph{allocate a specific IP address} for the SA to have later on in the process. The way this is done depends on your router's design, but good terms to go looking for are "Static leases", "DHCP" or "Network Clients". In the following examples we will use 192.168.1.111, but feel free to pick whatever works for you.
 	\subsection{Connect to ShineAssistant} 
 	\begin{itemize}
 		\item Grab your phone, tablet or any other browser-equipped device capable of connecting to a WiFi-hotspot.
+		\item Make sure the SA's orange LED is lit.
 		\item Open your device's WiFi-settings and search for networks available.
-		\item You should see a network named "GrowattConfig". Connect to it (If asked, user/pw: )
-		\item You should b atomatically forwardd to a browserwindow and the SA's UI on \url{http://192.168.4.1}.
+		\item You should see a network named "GrowattConfig". Connect to it.
+		\item You should be automatically forwarded to a browser-window and the SA's UI on \url{http://192.168.4.1}.
 		In case you're getting asked for a user/password,these are the informations you should enter: 
 		\begin{lstlisting}[language=bash]
 			SSID: GrowattConfig
@@ -110,18 +111,18 @@
 		Once in, you see something akin to this:
 		\begin{figure}[H]
 			\centering
-			\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WelcomePage.jpg}}
+			\makebox[\textwidth]{\includegraphics[width=0.3\textwidth]{Pictures/WelcomePage.jpg}}
 		\end{figure}
 	\end{itemize}
 	
 	From this, the \emph{main page}, you set up ShineAssistant to your preferences. 
 	\subsection{Setup connection details}
-	Click the "Setup" button on the SA's homepage. this leads you to this page:
+	Click the "Setup" button on the SA's main page. This leads you to this page:
 		\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/SAconfig_IP_mqttSetup.jpg}}
 	\end{figure}
-	In the section "MQTT settings", enter the relevant information to connect to the MQTT broker.\\	
+	In the section "MQTT Settings", enter the relevant information to connect to the MQTT broker.\\	
 	\begin{itemize}
 		\item Address:
 		\item Username:
@@ -129,7 +130,7 @@
 	\end{itemize}
 	
 	In the section "Static IP", enter the IP number you picked for SA during preparation (eg. 192.168.1.111). Also type in the netmask, gateway and DNS addresses. Click save and go back to the main page.\\
-	Finally, click the "Configure WiFi" button on the SA's main page. This leads you to this page, where you select the relevant access point as well as password:
+	Finally, click the "Configure WiFi" button on the SA's main page. This leads you to this page, where you select the relevant access point:
 	\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/WiFi_login.jpg}}
@@ -137,6 +138,7 @@
 	Select your WiFi access point and type in the password. Click "Save".\\
 	Once returned to the main page, click 'Restart'.
 	Now, SA tries to join your network of choice. If successful, the orange LED will turn off and the green LED will start blinking.\\
+	If the red LED turns on, it's likely your MQTT settings are wrong, causing an error condition as the SA cannot publish its data on MQTT. Execute the procedure "MQTT client" shown below to fix the issue.
 	\subsection{Services}
 	\subsubsection{MQTT client}
 	Open a browser and connect to SA on its address (eg. \url{http://192.168.1.111}). Click "Setup" on the main page and you will once again be presented with this page:
@@ -146,15 +148,20 @@
 	\end{figure}
 	Fill in the MQTT info and click "Save" at the bottom of the page.
 	Once returned to the main page, click 'Restart'.
-	To check if your entry works, you reopen the SA's debug-UI using your browser by going to \url{http://<your-ip>/debug} to see the messages emitted by SA regarding link-up to MQTT. Successful link-up looks like this:
+	To check if your entry works, you reopen the SA's debug-UI by pointing your browser to \url{http://<your-ip>/debug} to see the messages emitted by SA regarding link-up to MQTT. Successful link-up looks like this:
 	\begin{figure}[H]
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/MQTTconnect} }
 	\end{figure}
 	Once you have this in order, the MQTT broker now gets your solar inverters' data and will publish it all for other entities (eg. Home Assistant) to use.
 	\subsubsection{http JSON}
+	Raw JSON data on \url{hppt://<your-ip>/json}. Retrieve using a http:GET command on interval to get a time-series of data..
+	\subsubsection{ui JSON}
+	Basically a 'nice' version of the raw http JSON data.
 	\subsubsection{Prometheus Scrape Endpoint}
+	Prometheus is a data transport mechanism. It's being used by several manufacturers and you can read more about it on eg. \href{https://prometheus.io/docs/introduction/overview/}{Prometheus introduction page} and \href{https://grafana.com/docs/grafana/latest/fundamentals/intro-to-prometheus/}{Grafana introduction page}. SA simply offers its data in Prometheus-format on the address \url{hppt://<your-ip>/prometheus}.
 	\subsubsection{Firmware update}
+	Acquire a firmware file. Open this interface. upload the file. The SA will restart after you click "Save".
 \section{Operation}
 SA does not require much of your attention as it operates. However, there are three indicators you should be aware of. They will tell you at a glance if all is well or something's not right.
 \subsection{Indicators}
