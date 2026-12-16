@@ -4,7 +4,6 @@
 /Docs/*.aux
 /Docs/*.log
 /Docs/*.out
-/Docs/*.pdf
 /Docs/*.gz
 /Docs/*.toc
 
