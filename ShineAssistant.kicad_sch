@@ -653,6 +653,338 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x08"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x08"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x08_1_1"
+				(rectangle
+					(start -1.27 8.89)
+					(end 1.27 -11.43)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C_Polarized_Small"
 			(pin_numbers
 				(hide yes)
@@ -3459,6 +3791,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(rectangle
+		(start 203.2 99.06)
+		(end 243.84 139.7)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "da126c06-2697-4e20-a423-0522180f8bf6")
+	)
 	(text "Config\nYELLOW"
 		(exclude_from_sim no)
 		(at 240.03 52.578 0)
@@ -3509,15 +3853,25 @@
 		)
 		(uuid "6f5b87d0-d675-45f8-af26-b7bdc1e43421")
 	)
-	(text "Det, du leder efter, er den såkaldte \".590\" footprint\"-type. 0,590\" svarer til ca. 15 mm fra stikfladen til første pin-række.\n\n\"183-009-113R541\"\n\nhttps://www.norcomp.net/series/183-series\n\nhttps://www.digikey.dk/da/products/detail/norcomp-inc/183-009-113R541/1765961\n\n"
-		(exclude_from_sim no)
-		(at 101.346 164.338 0)
+	(text "IMPORTANT!\n\nThe Dsub-9 connector is '.590\" footprint'-type. 0,590\" which is approx. 21 mm from front to first pin-row.\n\n\"183-009-113R541\" -> https://www.norcomp.net/series/183-series\n\neg. https://www.digikey.dk/da/products/detail/norcomp-inc/183-009-113R541/1765961\n\n"
+		(exclude_from_sim yes)
+		(at 80.772 164.846 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 		(uuid "9a958ae2-6152-48da-a746-b2554d3d2cca")
+	)
+	(text "Sockets for Wemos\nRecommended to use these"
+		(exclude_from_sim no)
+		(at 223.52 103.886 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "abf3b2fa-574a-4c7d-9e95-c9b26e7163ff")
 	)
 	(junction
 		(at 113.03 107.95)
@@ -3568,12 +3922,24 @@
 		(uuid "db245084-c6e5-4f9a-a08b-0f616c4383fa")
 	)
 	(no_connect
+		(at 218.44 118.11)
+		(uuid "012ae187-81e9-45d3-a036-1b66eb680333")
+	)
+	(no_connect
 		(at 119.38 76.2)
 		(uuid "07b5c335-b90b-4d7f-87e0-603e76ac5371")
 	)
 	(no_connect
 		(at 217.17 44.45)
 		(uuid "0c88b454-a56e-4b98-94c3-00752b45132f")
+	)
+	(no_connect
+		(at 227.33 128.27)
+		(uuid "1c2b942f-cf7c-4ce3-a271-99d3c8dbf66a")
+	)
+	(no_connect
+		(at 227.33 120.65)
+		(uuid "1ca05237-3339-4cf3-b8fd-cb97fcf422bd")
 	)
 	(no_connect
 		(at 196.85 44.45)
@@ -3588,12 +3954,28 @@
 		(uuid "3dfea2a0-2d86-4404-b602-8489a23e5643")
 	)
 	(no_connect
+		(at 227.33 130.81)
+		(uuid "50db6ad5-f59f-4155-b51f-f6de2b0df0b0")
+	)
+	(no_connect
 		(at 217.17 49.53)
 		(uuid "54bc1e7c-136e-429e-8bd9-5629156ec657")
 	)
 	(no_connect
 		(at 217.17 64.77)
 		(uuid "58d23a82-36d8-4e2c-9c40-8265a8a3236f")
+	)
+	(no_connect
+		(at 218.44 123.19)
+		(uuid "58d2bb54-722f-4b2a-b8e8-236c5a3e9d19")
+	)
+	(no_connect
+		(at 227.33 115.57)
+		(uuid "62be4afc-3bf4-48f3-9988-a58e8f8f6ce9")
+	)
+	(no_connect
+		(at 218.44 130.81)
+		(uuid "6a43d914-2ed6-4f3a-94b6-8304e68e53f3")
 	)
 	(no_connect
 		(at 86.36 96.52)
@@ -3616,12 +3998,48 @@
 		(uuid "a3089e08-2d61-4bb9-a4c3-e242b5119f81")
 	)
 	(no_connect
+		(at 227.33 123.19)
+		(uuid "bb84472d-0d6a-40b7-9683-cc2816b16866")
+	)
+	(no_connect
+		(at 227.33 125.73)
+		(uuid "bcf860ae-80c2-4524-b8fb-c93d1053bba9")
+	)
+	(no_connect
+		(at 218.44 125.73)
+		(uuid "be8c4c49-5ae7-4af7-b186-1acec18480d7")
+	)
+	(no_connect
+		(at 218.44 133.35)
+		(uuid "c7fd3312-7794-419d-87e4-9b31bee84168")
+	)
+	(no_connect
 		(at 109.22 35.56)
 		(uuid "ca709fb3-d59c-405e-8468-dc8d0d4e0172")
 	)
 	(no_connect
+		(at 227.33 133.35)
+		(uuid "d499f5cf-4ab9-4bfa-9b2b-15bfa8a1b773")
+	)
+	(no_connect
+		(at 218.44 115.57)
+		(uuid "dae3c604-b5c0-40c8-a4d7-114c49cb2272")
+	)
+	(no_connect
+		(at 227.33 118.11)
+		(uuid "e6538108-ff36-4663-a273-73d3022106a7")
+	)
+	(no_connect
 		(at 86.36 99.06)
 		(uuid "eb5f2ed5-550b-4b72-87ff-f93fe215d89e")
+	)
+	(no_connect
+		(at 218.44 128.27)
+		(uuid "faa9347e-5ebe-4755-a4b1-36eccf63549e")
+	)
+	(no_connect
+		(at 218.44 120.65)
+		(uuid "ff0836cb-abe5-4097-adc9-c54c43d319bb")
 	)
 	(no_connect
 		(at 217.17 54.61)
@@ -4481,7 +4899,7 @@
 				)
 			)
 		)
-		(property "Description" "Light emitting diode"
+		(property "Description" "Light emitting diode (One each; red, grreen and orange)"
 			(at 240.03 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4775,7 +5193,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1K5"
 			(at 242.57 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4808,7 +5226,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "LED Resistor - Adjust to liking"
 			(at 240.03 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4969,7 +5387,7 @@
 				)
 			)
 		)
-		(property "Description" "Light emitting diode"
+		(property "Description" "Light emitting diode (One each; red, grreen and orange)"
 			(at 260.35 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6359,7 +6777,7 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor, small symbol"
+		(property "Description" "10 uF Tantalum Vishay 293D"
 			(at 120.65 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -6877,7 +7295,7 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor, small symbol"
+		(property "Description" "10 uF Tantalum Vishay 293D"
 			(at 149.86 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7113,7 +7531,7 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor, small symbol"
+		(property "Description" "10 uF Tantalum Vishay 293D"
 			(at 154.94 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7369,6 +7787,104 @@
 			(project "ShineAssistant"
 				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 213.36 125.73 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim yes)
+		(in_bom yes)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "cd714969-657a-41f6-a6c9-1643906cc3fe")
+		(property "Reference" "J3"
+			(at 213.36 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x08"
+			(at 213.36 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+			(at 213.36 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 213.36 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "eadf22dd-dded-40ee-b045-2dc3574916b6")
+		)
+		(pin "7"
+			(uuid "d6fdc6db-d3ad-446f-b826-8275bdbcdc38")
+		)
+		(pin "1"
+			(uuid "bf065388-11c5-455e-b1f0-fcb465e6ecfa")
+		)
+		(pin "6"
+			(uuid "b367f344-bb15-466c-99bd-3bba8dc7aabf")
+		)
+		(pin "3"
+			(uuid "d258d63a-07a4-486b-b26f-8d6f9733872e")
+		)
+		(pin "2"
+			(uuid "ddd42df0-c9fd-4c82-974a-2573400c3ddc")
+		)
+		(pin "5"
+			(uuid "0bf834ec-8cab-4a21-9804-bd34790377b5")
+		)
+		(pin "4"
+			(uuid "d41d3a1d-d846-43f6-a270-6e852dfc2c65")
+		)
+		(instances
+			(project "ShineAssistant"
+				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -7931,7 +8447,7 @@
 				)
 			)
 		)
-		(property "Description" "Light emitting diode"
+		(property "Description" "Light emitting diode (One each; red, grreen and orange)"
 			(at 250.19 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7991,7 +8507,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1K5"
 			(at 252.73 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8024,7 +8540,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "LED Resistor - Adjust to liking"
 			(at 250.19 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -8073,7 +8589,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2K7"
+		(property "Value" "3K3"
 			(at 262.89 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8106,7 +8622,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "LED Resistor - Adjust to liking"
 			(at 260.35 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -8127,6 +8643,105 @@
 			(project "ShineAssistant"
 				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
 					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 232.41 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim yes)
+		(in_bom yes)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "f78577e9-2705-4d55-9492-df26ec48c6da")
+		(property "Reference" "J4"
+			(at 230.886 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_01x08"
+			(at 226.314 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+			(at 232.41 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 232.41 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 232.41 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "b470d64c-0af7-40f4-98ac-0a58f2d1c9f1")
+		)
+		(pin "7"
+			(uuid "1d94d00e-4863-4d6f-b9e0-8cffab5fba93")
+		)
+		(pin "1"
+			(uuid "14c76bbd-aaac-4a66-8785-c644e0136a09")
+		)
+		(pin "6"
+			(uuid "3b2363ff-f5d2-411b-bce8-28c8d88d5efe")
+		)
+		(pin "3"
+			(uuid "bab6f804-58f6-4b35-aae8-810792fc12eb")
+		)
+		(pin "2"
+			(uuid "a2fc99b7-23e6-40a8-b848-9b90ec17a158")
+		)
+		(pin "5"
+			(uuid "0320b4b8-ae9d-4cbe-b46a-389de48d80e6")
+		)
+		(pin "4"
+			(uuid "7ff792f9-3261-487d-8736-d898c9a50f68")
+		)
+		(instances
+			(project "ShineAssistant"
+				(path "/985e8d48-5d31-4d82-9a05-927746b4e054"
+					(reference "J4")
 					(unit 1)
 				)
 			)

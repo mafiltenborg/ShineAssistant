@@ -102,7 +102,7 @@
 		\item Open your device's WiFi-settings and search for networks available.
 		\item You should see a network named "GrowattConfig". Connect to it.
 		\item You should be automatically forwarded to a browser-window and the SA's UI on \url{http://192.168.4.1}.
-		In case you're getting asked for a user/password,these are the informations you should enter: 
+		In case you're getting asked for password, these are the informations you should enter: 
 		\begin{lstlisting}[language=bash]
 			SSID: GrowattConfig
 			Password: growsolar
@@ -122,14 +122,21 @@
 		\centering
 		\makebox[\textwidth]{\includegraphics[width=0.4\textwidth]{Pictures/SAconfig_IP_mqttSetup.jpg}}
 	\end{figure}
-	In the section "MQTT Settings", enter the relevant information to connect to the MQTT broker.\\	
+	In the section "MQTT Settings", enter the relevant information connecting SA to the MQTT broker.	
 	\begin{itemize}
-		\item Address:
+		\item MQTT broker address:
 		\item Username:
 		\item Password:
 	\end{itemize}
 	
-	In the section "Static IP", enter the IP number you picked for SA during preparation (eg. 192.168.1.111). Also type in the netmask, gateway and DNS addresses. Click save and go back to the main page.\\
+	In the section "Static IP", enter the IP number you picked for SA during preparation (eg. 192.168.1.111). Also type in the netmask, gateway and DNS addresses. Write it down here:
+	\begin{itemize}
+		\item Static IP:
+		\item Netmask:
+		\item Gateway:
+		\item DNS:
+	\end{itemize}
+	Click save and go back to the main page.\\
 	Finally, click the "Configure WiFi" button on the SA's main page. This leads you to this page, where you select the relevant access point:
 	\begin{figure}[H]
 		\centering
@@ -167,18 +174,19 @@ SA does not require much of your attention as it operates. However, there are th
 \subsection{Indicators}
 \subsubsection{Green LED}
 \begin{itemize}
-	\item Off: No power OR in config-mode.
-	\item Blinking 1 Hz: Online.
+	\item Off: In config-mode.
+	\item Blinking 1 Hz: Connected to your WiFi in 'run-mode'.
 \end{itemize}
 \subsubsection{Red LED}
-\begin{itemize}
-	\item Off: Connected to inverter, collecting data.
-	\item On: Not connected to inverter.
+\begin{itemize} 
+	\item Off: Connected to inverter, collecting data. Or in 'config-mode.
+	\item On: Readout from the inverter failed, the stick type is unknown, MQTT is enabled but not connected, or the gateway ping failed just before a restart.
+	\item Toggles @5 Hz while WiFi reconnects.
 \end{itemize}
 \subsubsection{Orange LED}
 \begin{itemize}
-	\item Off: Connected to your network in 'run-mode'.
-	\item On: Config-mode! The SA runs a WiFi network "GrowattConfig" with a webserver @\url{http://192.168.4.1} to let you configure your SA.
+	\item Off: Connected to your WiFi in 'run-mode'.
+	\item On: At start-up before WiFiManager runs, and when the SA runs in 'config-mode' offering its own WiFi network "GrowattConfig" with a webserver @\url{http://192.168.4.1} to let you configure your SA.
 \end{itemize}
 \newpage
 \section{Congratulations and final notes}
@@ -206,7 +214,7 @@ The sky is the limit; go experiment...
 	\begin{itemize}
 		\item Use: Data extractor dongle specifically made for Growatt 1-3000-s solar inverters.
 		\item Connectivity: 802.12 b/g/n Wifi @ 2.4Ghz
-		\item Data availability: Web-UI, MQTT, http JSON and Prometheus Scrape Endpoint.
+		\item Data availability: Web-UI, MQTT, http JSON, ui JSON and Prometheus Scrape Endpoint.
 		\item Power: Directly from inverter. No external supply. 0.5W consumption.
 		\item Safety: All-plastic when installed - no sharp edges.
 	\end{itemize}
@@ -222,6 +230,7 @@ So, to get back to 'start', do this:\\
 If all else fails, a manual reflash may come in handy. Here's how to do it:
 \begin{itemize}		
 \item Open the SA - unscrew stuff and extract the PCB from the casing.
+\item Detach the Radio module from the baseboard.
 \item Locate the USB connector on the radio module.
 \item Connect a suitable datacable and route it to your PC.
 \item Observe which serialport number appears.
