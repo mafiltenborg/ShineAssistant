@@ -22,7 +22,7 @@ Knowledge is power!  So you get power. It's on you to use it wisely.
 
 ## How you get it
 ### Build the hardware
-This is the place for the hardware. Schematics, BOM and all the usual stuff is there for you to poke at. I use KiCAD, and PCBs can be ordered from the gerbers it produces. <https://jlcpcb.com> will readily produce and send the nicest boards at reasonable prices.
+This is the place for the hardware. Schematics, BOM and all the usual stuff is there for you to poke at. I use KiCAD, and PCBs can be ordered from the gerbers it produces. <https://jlcpcb.com> will readily produce and send the nicest boards at reasonable prices. See building instructions at the bottom of this page.
 ### Compile the firmware
 Have a look at <https://github.com/mafiltenborg/openinvertergatewaySA> where the fully customized firmware matching the hardware you find here is located. This is not my invention; other smart people have done the heavy lifting, and all I did was tweak and adapt. Still, you'll have to setup camp with PlatformIO and jump through a number of hoops to get at the firmware.
 ### Print the case
@@ -34,3 +34,7 @@ No, I won't sell you a ready made device. I also won't come around and install i
 
 ## How you use it
 That's entirely up to you. Over time, I'll show a couple of examples here, hoping to inspire punters. But like with everything else in this project, it's up to you to assemble the 'virtual LEGO blocks' your own way.
+# Building instructions
+The board is designed with hand-solder friendly components wherever possible. The only 'difficult' component will be U2, the RS232 interface chip. Use a very fine-tipped soldering iron, flux (I use a marker-type) + a thin solder strand (0.38mm/0.015") and you'll be fine. Finish the top side first, beginning with the smallest components.
+The tab on U4 will require a bigger soldering iron as it's designed to wick away heat from the chip.
+To mount the radio module I recommend using a set of female headers on the baseboard + male headers on the module. That's becaus you can't program the module using USB if it's soldered-in - the USB shares pins with UART. Besides; this lets you reuse/replace the radio module easily, should that become necessary.
